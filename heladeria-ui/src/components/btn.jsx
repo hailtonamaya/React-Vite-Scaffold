@@ -1,19 +1,24 @@
 import React from "react";
 
 const Button = ({ titulo, color = "blue", onClick }) => {
-  const baseStyle =
-    "px-4 py-2 rounded-2xl font-semibold text-white shadow-md transition-transform transform hover:scale-105 focus:outline-none";
-
-  const colorClasses = {
-    blue: "bg-blue-500 hover:bg-blue-600",
-    green: "bg-green-500 hover:bg-green-600",
-    red: "bg-red-500 hover:bg-red-600",
-    purple: "bg-purple-500 hover:bg-purple-600",
-    gray: "bg-gray-500 hover:bg-gray-600",
+  // Mapear colores a estilos CSS
+  const colorStyles = {
+    blue: { backgroundColor: "#3b82f6", color: "white" },
+    red: { backgroundColor: "#ef4444", color: "white" },
+    yellow: { backgroundColor: "#facc15", color: "black" },
   };
 
   return (
-    <button className={`${baseStyle} ${colorClasses[color]}`} onClick={onClick}>
+    <button
+      style={{
+        padding: "8px 16px",
+        borderRadius: "6px",
+        border: "none",
+        cursor: "pointer",
+        ...colorStyles[color],
+      }}
+      onClick={onClick}
+    >
       {titulo}
     </button>
   );
