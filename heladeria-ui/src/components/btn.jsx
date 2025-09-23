@@ -1,7 +1,6 @@
 import React from "react";
 
 const Button = ({ titulo, color = "blue", onClick }) => {
-  // Mapear colores a estilos CSS
   const colorStyles = {
     blue: { backgroundColor: "#3b82f6", color: "white" },
     red: { backgroundColor: "#ef4444", color: "white" },
